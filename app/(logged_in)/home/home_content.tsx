@@ -14,6 +14,8 @@ const Home_Content = () => {
     const [menuOpen_1, setMenuOpen_1] = useState(false)
     const [menuOpen_2, setMenuOpen_2] = useState(false)
 
+    const [is_clicked, setIs_clicked] = useState(false)
+
     const [multiplier, setMultiplier] = useState(1)
 
     const auto_clicker_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Auto-Clicker")?.level || 0;
@@ -37,7 +39,7 @@ const Home_Content = () => {
     }, [auto_clicker_level])
 
     useEffect(() => {
-      
+
         if (multiplier_level <= 0) {
             return;
         }
@@ -45,7 +47,7 @@ const Home_Content = () => {
         setMultiplier(multiplier_level * 3);
 
     }, [multiplier_level])
-    
+
 
     useEffect(() => {
 
@@ -103,7 +105,7 @@ const Home_Content = () => {
 
 
                 <div onClick={handleAppear_2} className={`${menuOpen_2 ? `max-sm:translate-x-[50vw]` : ``} -mt-[47vh] animate-sidebar-slide max-sm:right-[58vw] max-sm:w-[60vw] max-sm:right-[16vw] relative right-[14vw] mt-1 hover:translate-x-[11vw] transition-transform duration-300 ease-in-out flex flex-col items-center justify-center gap-4 bg-[var(--muted-teal)] w-[16vw] h-[28vh] rounded-r-xl`}>
-                    
+
                     <div className="bg-[var(--muted-teal)] w-[3vw] h-[13vh] -mb-[6vh] rounded-r-xl relative left-[9vw] flex flex-col items-center justify-center gap-4">
                         <h1 className="text-xl">➜</h1>
                     </div>
@@ -123,9 +125,18 @@ const Home_Content = () => {
                 </div>
             </div>
 
-            <button onClick={() => { setScore(score + multiplier) }} className="text-3xl font-bold absolute border-4 border-dashed border-[var(--burnt-peach)] w-[80vw] right-0 h-[90vh] top-[5vh] right-[3vw] rounded-xl flex flex-col items-center justify-center gap-4">
+            <div className='fixed inset-0 w-screen h-screen overflow-y-hidden'>
+            <button onClick={(e) => {
+                setScore(score + multiplier);
+                e.preventDefault();
+                setIs_clicked(true);
+                setTimeout(() => {
+                    setIs_clicked(false);
+                }, 200);
+            }} className={`${is_clicked ? 'animate-shake' : ''} text-3xl font-bold absolute border-4 border-dashed border-[var(--burnt-peach)] w-[80vw] right-0 h-[90vh] top-[5vh] right-[3vw] rounded-xl flex flex-col items-center justify-center gap-4`}>
                 <h1>Click Here</h1>
             </button>
+            </div>
         </div>
     )
 }

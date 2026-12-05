@@ -9,7 +9,8 @@
 
   --animate-slide-up: up 1s ease-in-out;
   --animate-slide-down: slide-down 1s ease-in-out;
-  --slidebar-slide: sidebar-slide 1s ease-in-out;
+  --animate-slidebar-slide: sidebar-slide 1s ease-in-out;
+  --animate-shake: shake 0.2s ease-in-out;
 
   @keyframes up {
     0% {
@@ -67,6 +68,32 @@
 
     100% {
       opacity: 0;
+    }
+  }
+
+  @keyframes shake {
+    0% {
+      transform: translateX(0) rotate(0deg);
+    }
+
+    25% {
+      transform: translateX(-5px) rotate(2.5deg);
+      scale: 1.05;
+    }
+
+    50% {
+      transform: translateX(5px) rotate(-2.5deg);
+      scale: 1;
+    }
+
+    75% {
+      transform: translateX(-5px) rotate(2.5deg);
+      scale: 1.05;
+    }
+
+    100% {
+      transform: translateX(0) rotate(0deg);
+      scale: 1;
     }
   }
 }

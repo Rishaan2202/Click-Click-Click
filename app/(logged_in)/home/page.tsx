@@ -10,6 +10,8 @@ const HomeContent = async () => {
 
   const info = await getInfo();
 
+  console.log("PFP:", info.pfp);
+
   return (
     <>
     <div className="overflow-y-hidden">
