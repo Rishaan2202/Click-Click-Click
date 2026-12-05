@@ -18,10 +18,12 @@ const changePfp = async (file: File) => {
 
     const cdnUrl = await CdnUpload(file);
 
+    console.log("CDN URL:", cdnUrl)
+
     const db = await getDatabase();
     const result = await db.collection("user_data").updateOne(
         { 'user_info.identity.id': userId },
-        { $set: { 'slack_info.user.profile.image_original.url': cdnUrl } }
+        { $set: { 'slack_info.user.profile.image_original': cdnUrl } }
     );
 
     cookieStore.set("pfp", cdnUrl, { maxAge: 60 * 60 * 24, path: "/" });

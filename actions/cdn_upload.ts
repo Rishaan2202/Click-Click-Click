@@ -20,8 +20,13 @@ const CdnUpload = async (file: File): Promise<string> => {
     }
 
     const data = await response.json();
-    return data;
+
+    if (!data || !data.url) {
+        throw new Error("Invalid response from CDN.");
+    }
     
+    console.log(data)
+    return data.url;
 }
 
 export default CdnUpload;
