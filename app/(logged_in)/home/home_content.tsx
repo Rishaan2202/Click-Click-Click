@@ -4,8 +4,14 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { syncMoney } from '../../../actions/sync_money'
 import { getUserInfo } from '@/actions/get_user_info'
+import ClickAnimation from './click_animation'
 import Image from 'next/image'
 import mascot from '@/assets/mascot.png'
+
+type ClickAnimationProps = {
+    x: number;
+    y: number;
+}
 
 const Home_Content = () => {
 
@@ -20,6 +26,8 @@ const Home_Content = () => {
 
     const auto_clicker_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Auto-Clicker")?.level || 0;
     const multiplier_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Multiplier")?.level || 0;
+
+    const [click_animation_props, setClick_animation_props] = useState<ClickAnimationProps | null>(null)
 
     const router = useRouter()
 
@@ -37,6 +45,7 @@ const Home_Content = () => {
         return () => clearInterval(timer);
 
     }, [auto_clicker_level])
+    
 
     useEffect(() => {
 
@@ -47,7 +56,6 @@ const Home_Content = () => {
         setMultiplier(multiplier_level * 3);
 
     }, [multiplier_level])
-
 
     useEffect(() => {
 
@@ -126,17 +134,25 @@ const Home_Content = () => {
             </div>
 
             <div className='fixed inset-0 w-screen h-screen overflow-y-hidden'>
-            <button onClick={(e) => {
-                setScore(score + multiplier);
-                e.preventDefault();
-                setIs_clicked(true);
-                setTimeout(() => {
-                    setIs_clicked(false);
-                }, 200);
-            }} className={`${is_clicked ? 'animate-shake' : ''} text-3xl font-bold absolute border-4 border-dashed border-[var(--burnt-peach)] w-[80vw] right-0 h-[90vh] top-[5vh] right-[3vw] rounded-xl flex flex-col items-center justify-center gap-4`}>
-                <h1>Click Here</h1>
-            </button>
+                <button onClick={(e) => {
+                    setScore(score + multiplier);
+                    e.preventDefault();
+                    setIs_clicked(true);
+
+                    setClick_animation_props({
+                        x: e.clientX,
+                        y: e.clientY
+                    });
+
+                    setTimeout(() => {
+                        setIs_clicked(false);
+                    }, 200);
+                }} className={`${is_clicked ? 'animate-shake' : ''} text-3xl font-bold absolute border-4 border-dashed border-[var(--burnt-peach)] w-[80vw] right-0 h-[90vh] top-[5vh] right-[3vw] rounded-xl flex flex-col items-center justify-center gap-4`}>
+                    <h1>Click Here</h1>
+                </button>
             </div>
+
+            <ClickAnimation x={click_animation_props?.x || 0} y={click_animation_props?.y || 0} />
         </div>
     )
 }

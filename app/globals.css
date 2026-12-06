@@ -11,6 +11,7 @@
   --animate-slide-down: slide-down 1s ease-in-out;
   --animate-slidebar-slide: sidebar-slide 1s ease-in-out;
   --animate-shake: shake 0.2s ease-in-out;
+  --animate-upward-fade: upward-fade 1s ease-in-out;
 
   @keyframes up {
     0% {
@@ -94,6 +95,18 @@
     100% {
       transform: translateX(0) rotate(0deg);
       scale: 1;
+    }
+  }
+
+  @keyframes upward-fade {
+    0% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    100% {
+      transform: translateY(-125px);
+      opacity: 0;
     }
   }
 }
