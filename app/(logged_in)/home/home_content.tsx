@@ -26,10 +26,23 @@ const Home_Content = () => {
 
     const auto_clicker_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Auto-Clicker")?.level || 0;
     const multiplier_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Multiplier")?.level || 0;
+    const is_critical_hit = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Critical Hit")?.level || 0;
 
     const [click_animation_props, setClick_animation_props] = useState<ClickAnimationProps | null>(null)
 
     const router = useRouter()
+
+    if (is_critical_hit) {
+
+        const random_number = Math.floor(Math.random() * 10);
+
+        const critical_hit = () => {
+            setTimeout(() => {
+                
+            }, random_number);
+        }
+
+    }
 
     useEffect(() => {
 
@@ -46,14 +59,13 @@ const Home_Content = () => {
 
     }, [auto_clicker_level])
     
-
     useEffect(() => {
 
         if (multiplier_level <= 0) {
             return;
         }
 
-        setMultiplier(multiplier_level * 3);
+        setMultiplier(multiplier_level + 1);
 
     }, [multiplier_level])
 
@@ -152,7 +164,7 @@ const Home_Content = () => {
                 </button>
             </div>
 
-            <ClickAnimation x={click_animation_props?.x || 0} y={click_animation_props?.y || 0} />
+            <ClickAnimation x={click_animation_props?.x || 0} y={click_animation_props?.y || 0} multiplier_level={multiplier_level} />
         </div>
     )
 }
