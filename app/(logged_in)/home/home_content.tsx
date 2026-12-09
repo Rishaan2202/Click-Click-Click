@@ -26,23 +26,15 @@ const Home_Content = () => {
 
     const auto_clicker_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Auto-Clicker")?.level || 0;
     const multiplier_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Multiplier")?.level || 0;
-    const is_critical_hit = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Critical Hit")?.level || 0;
 
     const [click_animation_props, setClick_animation_props] = useState<ClickAnimationProps | null>(null)
 
+    const [clicks_reached, setClicks_reached] = useState(0)
+    const [target, setTarget] = useState(50)
+    const [current_target, setCurrent_target] = useState(50)
+    const [bonus, setBonus] = useState(20)
+
     const router = useRouter()
-
-    if (is_critical_hit) {
-
-        const random_number = Math.floor(Math.random() * 10);
-
-        const critical_hit = () => {
-            setTimeout(() => {
-                
-            }, random_number);
-        }
-
-    }
 
     useEffect(() => {
 
@@ -58,7 +50,7 @@ const Home_Content = () => {
         return () => clearInterval(timer);
 
     }, [auto_clicker_level])
-    
+
     useEffect(() => {
 
         if (multiplier_level <= 0) {
@@ -103,6 +95,9 @@ const Home_Content = () => {
 
     return (
         <div className='overflow-y-hidden'>
+            <div>
+                <button className='absolute top-0 right-0 p-2 m-2 bg-[var(--muted-teal)] rounded-xl' onClick={() => syncMoney(score)}>Save</button>
+            </div>
             <Image src={mascot} className='absolute right-2 top-2 z-3' alt='Rusty' width={80} height={120} />
             <div className="flex flex-col gap-1 max-sm:text-xs">
 
@@ -139,10 +134,22 @@ const Home_Content = () => {
 
             </div>
 
-            <div className={`left-1/2 -translate-x-1/5 z-1 transition-transform duration-300 ease-in-out flex flex-col items-center justify-center absolute top-0 bg-[var(--twilight-indigo)] w-[20vw] h-[12vh] max-sm:h-[7vh] rounded-b-xl`}>
-                <div className="text-[var(--eggshell)] flex flex-col items-center justify-center gap-4">
-                    <h1 className="text-2xl max-sm:text-xs">Money: ${score}</h1>
+            <div className='flex flex-col'>
+
+                <div className={`left-2/3 -translate-x-1/5 z-1 transition-transform duration-300 ease-in-out flex flex-col items-center justify-center absolute top-0 bg-[var(--twilight-indigo)] w-[20vw] h-[12vh] max-sm:h-[7vh] rounded-b-xl`}>
+                    <div className="text-[var(--eggshell)] flex flex-col items-center justify-center gap-4">
+                        <h1 className="text-2xl max-sm:text-xs">Money: ${score}</h1>
+                    </div>
                 </div>
+
+                <div className='bg-[var(--muted-teal)] z-2 p-3 rounded-b-xl mx-2 absolute left-1/3 top-0 flex justify-center items-center flex-col'>
+                    <div className='flex gap-2 justify-center items-center'>
+                        <h1>${bonus}</h1>
+                        <progress value={clicks_reached} max={target} className='w-[20vw] h-[1vh] top-0 left-0' />
+                    </div>
+                    <h2>{current_target} more to get bonus!</h2>
+                </div>
+
             </div>
 
             <div className='fixed inset-0 w-screen h-screen overflow-y-hidden'>
@@ -150,6 +157,22 @@ const Home_Content = () => {
                     setScore(score + multiplier);
                     e.preventDefault();
                     setIs_clicked(true);
+
+                    const next_clicks = clicks_reached + 1;
+
+                    setClicks_reached(next_clicks);
+
+                    setCurrent_target(prevTarget => prevTarget - 1);
+
+                    if (target == clicks_reached + 1) {
+
+                        const next_target = target * 5;
+
+                        setTarget(next_target);
+                        setCurrent_target(next_target);
+                        setBonus(prevBonus => prevBonus * 3)
+                        setScore(prevScore => prevScore + bonus);
+                    }
 
                     setClick_animation_props({
                         x: e.clientX,
