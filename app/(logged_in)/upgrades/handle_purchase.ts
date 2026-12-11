@@ -25,6 +25,7 @@ const handleBuyUpgrade = async (upgradeName: string, upgradeLevel: number, upgra
         console.error("Failed to get balance");
         return;
     }
+    
     if (balance < upgradeCost) {
         console.log("Not enough money to buy upgrade");
         redirect('/upgrades/broke');
@@ -46,9 +47,9 @@ const handleBuyUpgrade = async (upgradeName: string, upgradeLevel: number, upgra
 
     const upgrades = (await getUserInfo())?.data.upgrades || [];
 
-    if (upgrades.some((upgrade: { name: string; level: number }) => upgrade.name === upgradeName && upgrade.level >= upgradeLevel)) {
+    if (upgrades.some((upgrade: { name: string; level: number }) => upgrade.name === upgradeName)) {
         db.collection('user_data').updateOne(
-            { "user_info.identity.id": (await getUserInfo())?.user_info.identity.id, "data.upgrades": { $elemMatch: { name: upgradeName, level: upgradeLevel } } },
+            { "user_info.identity.id": (await getUserInfo())?.user_info.identity.id, "data.upgrades": { $elemMatch: { name: upgradeName } } },
             { $inc: {'data.upgrades.$.level': 1} }
         );
         console.log(`Upgrade ${upgradeName} level ${upgradeLevel} already purchased`);

@@ -106,7 +106,7 @@ export async function GET(request: Request) {
             login_time: new Date(),
             data: {
                 money: 0,
-                upgrades: []
+                upgrades: [{name: "Auto-Clicker", level: 0}, {name: "Multiplier", level: 0}]
             }
         });
 

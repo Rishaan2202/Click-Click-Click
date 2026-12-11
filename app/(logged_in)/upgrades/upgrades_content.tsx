@@ -51,7 +51,7 @@ const UpgradeContent = () => {
             setAuto_clicker_price((auto_clicker_level * 100) + 20);
         } else if (upgradeName === "Multiplier") {
             setMultipler_level(upgradeLevel + 1);
-            setMultipler_price((multiplier_level * 15) + 30);
+            setMultipler_price(200 + (multiplier_level * 100));
         }
 
         handleBuyUpgrade(upgradeName, upgradeLevel, upgradeCost).then(() => {

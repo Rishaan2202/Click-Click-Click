@@ -42,6 +42,8 @@ const Home_Content = () => {
             return;
         }
 
+        console.log(`Auto-Clicker Level: ${auto_clicker_level}, Interval: ${3000 / auto_clicker_level}ms`);
+
         const timer: NodeJS.Timeout = setInterval(() => {
             setScore(prevScore => prevScore + 1);
         }, (3000 / auto_clicker_level));
@@ -96,7 +98,7 @@ const Home_Content = () => {
     return (
         <div className='overflow-y-hidden'>
             <div>
-                <button className='absolute top-0 right-0 p-2 m-2 bg-[var(--muted-teal)] rounded-xl' onClick={() => syncMoney(score)}>Save</button>
+                <button className='hover:scale-[1.1] transition-transform duration-200 ease-in-out hover:cursor-pointer z-2 w-[7vw] absolute bottom-0 right-0 p-2 m-4 bg-[var(--muted-teal)] rounded-xl' onClick={() => syncMoney(score)}>Save</button>
             </div>
             <Image src={mascot} className='absolute right-2 top-2 z-3' alt='Rusty' width={80} height={120} />
             <div className="flex flex-col gap-1 max-sm:text-xs">
