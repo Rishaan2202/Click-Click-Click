@@ -1,6 +1,7 @@
 import { getDatabase } from "@/lib/mongodb";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { SendDm } from "@/app/slack/send_dm";
 
 export async function GET(request: Request) {
 
@@ -56,13 +57,15 @@ export async function GET(request: Request) {
         }
 
         const slackInfo = fetch(`https://slack.com/api/users.info?user=${userData.identity.slack_id}`, {
-            method: "GET",
+            method: "GET",  
             headers: {
                 'Authorization': `Bearer ${process.env.SLACK_ACCESS_TOKEN}`
             }
         });
 
         const slackData = await (await slackInfo).json();
+
+        console.log(slackData)
 
         if (!slackData.ok) {
 
@@ -94,6 +97,8 @@ export async function GET(request: Request) {
 
             db.collection("user_data").updateOne({ "user_info.identity.id": userData.identity.id }, { $set: { user_info: userData, slack_info: slackData, data: { money: signed_in_before.data.money, upgrades: signed_in_before.data.upgrades } } });
 
+            await SendDm({ message: `Thanks ${userData.identity.first_name} for Signing in to my website! I hope you love the game. Continue clicking on https://rishaan.club`, user: slackData.user.id });
+
             return NextResponse.redirect(new URL('/home', request.url));
 
         }
@@ -109,6 +114,8 @@ export async function GET(request: Request) {
                 upgrades: [{name: "Auto-Clicker", level: 0}, {name: "Multiplier", level: 0}]
             }
         });
+
+        await SendDm({ message: `Thanks ${userData.identity.first_name} for Signing in to my website! I hope you love the game. Continue clicking on https://rishaan.club`, user: slackData.user.id });
 
         return NextResponse.redirect(new URL('/home', request.url));
 

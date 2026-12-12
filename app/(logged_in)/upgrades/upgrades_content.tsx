@@ -19,18 +19,19 @@ const UpgradeContent = () => {
 
         setUpgrades(data);
 
-        let auto_clicker = data?.find((u: { name: string; level: number }) => u.name === "Auto-Clicker") ?? 0;
+        let auto_clicker = data?.find((upgrade: { name: string; level: number }) => upgrade.name === "Auto-Clicker") ?? 0;
         setAuto_clicker_level(auto_clicker?.level ?? 0);
+        setAuto_clicker_time(3 / (auto_clicker_level + 1));
+
     }
 
     useEffect(() => {
         fetchUpgrades();
     }, [])
-
-    
     
     const [auto_clicker_level, setAuto_clicker_level] = useState(0)
     const [auto_clicker_price, setAuto_clicker_price] = useState(auto_clicker_level === 0 ? 20 : (auto_clicker_level * 100) + 20)
+    const [auto_clicker_time, setAuto_clicker_time] = useState(0)
     const [multiplier_level, setMultipler_level] = useState(1)
     const [multiplier_price, setMultipler_price] = useState(100)
     
@@ -39,7 +40,8 @@ const UpgradeContent = () => {
     useEffect(() => {
 
         setAuto_clicker_price(auto_clicker_level === 0 ? 20 : (auto_clicker_level * 100) + 20);
-      
+        setAuto_clicker_time(3 / (auto_clicker_level + 1));
+
     }, [auto_clicker_level])
 
     const handlePurchase = (upgradeName: string, upgradeLevel: number, upgradeCost: number) => {
@@ -65,23 +67,23 @@ const UpgradeContent = () => {
 
             <button onClick={() => router.push('/home')} className='transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] hover:scale-[1.1] w-fit text-[var(--eggshell)] fixed right-2 top-2 hover:cursor-pointer font-bold py-2 px-4 rounded m-2'>Back to Home</button>
 
-            <div className='flex flex-wrap gap-4 m-2 items-center justify-center'>
+            <div className='flex flex-wrap mt-[30vh] gap-4 m-2 items-center justify-center'>
 
-                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[30vw] h-fit rounded-lg p-4 m-2'>
-                    <h2 className='text-2xl m-2'>Auto-Clicker</h2>
-                    <p className='text-[var(--eggshell)] m-2'>Let your CPU click for You!</p>
+                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[35vw] h-[45vh] rounded-lg p-4 m-2'>
+                    <h2 className='text-4xl m-2'>Auto-Clicker</h2>
+                    <p className='text-[var(--eggshell)] m-2 text-xl'>1 Click per {auto_clicker_time} {auto_clicker_time === 1 ? 'second' : 'seconds'}</p>
                     <div className='flex gap-2 items-center justify-center'>
-                        <h1 className='bg-[var(--eggshell)] p-2 rounded-xl'>${auto_clicker_price}</h1>
-                        <button className='transition-transform duration-200 ease-in-out hover:scale-[1.1] hover:cursor-pointer bg-[var(--twilight-indigo)] hover:scale-[1.1] w-[10vw] text-[var(--eggshell)] font-bold py-2 px-4 rounded m-2' disabled={pending} onClick={() => handlePurchase("Auto-Clicker", auto_clicker_level, 20)}>Buy</button>
+                        <h1 className='bg-[var(--eggshell)] p-2 rounded-xl text-xl'>${auto_clicker_price}</h1>
+                        <button className='text-xl transition-transform duration-200 ease-in-out hover:scale-[1.1] hover:cursor-pointer bg-[var(--twilight-indigo)] hover:scale-[1.1] w-[10vw] text-[var(--eggshell)] font-bold py-2 px-4 rounded m-2' disabled={pending} onClick={() => handlePurchase("Auto-Clicker", auto_clicker_level, 20)}>Buy</button>
                     </div>
                 </div>
 
-                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[30vw] h-fit rounded-lg p-4 m-2'>
-                    <h2 className='text-2xl m-2'>Multiplier</h2>
-                    <p className='text-[var(--eggshell)] m-2'>Multiplies the money you get per click!</p>
+                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[35vw] h-[45vh] rounded-lg p-4 m-2'>
+                    <h2 className='text-4xl m-2'>Multiplier</h2>
+                    <p className='text-[var(--eggshell)] m-2 text-xl'>+${multiplier_level + 1} per Click</p>
                     <div className='flex gap-2 items-center justify-center'>
-                        <h1 className='bg-[var(--eggshell)] p-2 rounded-xl'>${multiplier_price}</h1>
-                        <button className='transition-transform duration-200 ease-in-out hover:scale-[1.1] hover:cursor-pointer bg-[var(--twilight-indigo)] hover:scale-[1.1] w-[10vw] text-[var(--eggshell)] font-bold py-2 px-4 rounded m-2' disabled={pending} onClick={() => handlePurchase("Multiplier", multiplier_level, 100)}>Buy</button>
+                        <h1 className='bg-[var(--eggshell)] p-2 rounded-xl text-xl'>${multiplier_price}</h1>
+                        <button className='text-xl transition-transform duration-200 ease-in-out hover:scale-[1.1] hover:cursor-pointer bg-[var(--twilight-indigo)] hover:scale-[1.1] w-[10vw] text-[var(--eggshell)] font-bold py-2 px-4 rounded m-2' disabled={pending} onClick={() => handlePurchase("Multiplier", multiplier_level, 100)}>Buy</button>
                     </div>
                 </div>
 
