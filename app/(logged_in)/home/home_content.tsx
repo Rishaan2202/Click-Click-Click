@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { syncMoney } from '../../../actions/sync_money'
 import { getUserInfo } from '@/actions/get_user_info'
+import { setMilestone } from '@/actions/set_milestone'
 import ClickAnimation from './click_animation'
 import Image from 'next/image'
 import mascot from '@/assets/mascot.png'
@@ -52,6 +53,25 @@ const Home_Content = () => {
         return () => clearInterval(timer);
 
     }, [auto_clicker_level])
+
+    useEffect(() => {
+        if (clicks_reached === 1) {
+            setMilestone("First Click", "You made your first ever click!");
+        } else if (clicks_reached === 100) {
+            setMilestone("100 Clicks", "You have clicked 100 times!");
+        } else if (clicks_reached === 500) {
+            setMilestone("500 Clicks", "500 Clicks, it's getting intense!");
+        } else if (clicks_reached === 1000) {
+            setMilestone("1000 Clicks", "You're on fire with 1000 clicks!");
+        } else if (clicks_reached === 5000) {
+            setMilestone("5000 Clicks", "Legendary 5k clicks!");
+        } else if (clicks_reached === 10000) {
+            setMilestone("10000 Clicks", "10000 Clicks! You're unstoppable!");
+        } else if (clicks_reached === 100000) {
+            setMilestone("100000 Clicks", "100000 Clicks!?! UNBELIEVABLE!");
+        }
+    }, [clicks_reached])
+    
 
     useEffect(() => {
 
@@ -114,22 +134,22 @@ const Home_Content = () => {
                             <button onClick={() => handleRouter('/upgrades')} className='transition-transform duration-200 ease-in-out text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[7vh] flex flex-col align-center justify-center'>Upgrades</button>
                             <button onClick={() => handleRouter('/feedback')} className='transition-transform duration-200 ease-in-out text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[7vh] flex flex-col align-center justify-center'>Feedback</button>
                             <button onClick={() => handleRouter('/leaderboard')} className='transition-transform duration-200 ease-in-out text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[7vh] flex flex-col align-center justify-center'>Leaderboard</button>
-                            <button onClick={() => handleRouter('/me')} className='transition-transform duration-200 ease-in-out text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[7vh] flex flex-col align-center justify-center'>Me</button>
+                            <button onClick={() => handleRouter('/milestones')} className='transition-transform duration-200 ease-in-out text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[7vh] flex flex-col align-center justify-center'>Milestones</button>
                             <button onClick={() => handleRouter('/stats')} className='transition-transform duration-200 ease-in-out text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[7vh] flex flex-col align-center justify-center'>Stats</button>
                         </div>
                     </div>
                 </div>
 
 
-                <div onClick={handleAppear_2} className={`${menuOpen_2 ? `max-sm:translate-x-[50vw]` : ``} -mt-[47vh] animate-sidebar-slide max-sm:right-[58vw] max-sm:w-[60vw] max-sm:right-[16vw] relative right-[14vw] mt-1 hover:translate-x-[11vw] transition-transform duration-300 ease-in-out flex flex-col items-center justify-center gap-4 bg-[var(--muted-teal)] w-[16vw] h-[28vh] rounded-r-xl`}>
+                <div onClick={handleAppear_2} className={`${menuOpen_2 ? `max-sm:translate-x-[50vw]` : ``} animate-sidebar-slide z-2 max-sm:right-[58vw] max-sm:w-[60vw] max-sm:right-[16vw] relative right-[14vw] mt-1 hover:translate-x-[11vw] transition-transform duration-300 ease-in-out flex flex-col items-center justify-center gap-4 bg-[var(--muted-teal)] w-[16vw] h-[28vh] rounded-r-xl`}>
 
                     <div className="bg-[var(--muted-teal)] w-[3vw] h-[13vh] -mb-[6vh] rounded-r-xl relative left-[9vw] flex flex-col items-center justify-center gap-4">
                         <h1 className="text-xl">➜</h1>
                     </div>
 
                     <div className='gap-3 -mt-15 flex flex-col items-center justify-center'>
-                        <button onClick={() => handleRouter('/upgrades')} className='text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[9vh] flex flex-col align-center justify-center'>Upgrades</button>
-                        <button onClick={() => handleRouter('/shop')} className='text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[9vh] flex flex-col align-center justify-center'>Shop</button>
+                        <button onClick={() => handleRouter('/me')} className='text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[9vh] flex flex-col align-center justify-center'>Details</button>
+                        <button onClick={() => handleRouter('/shop')} className='text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[9vh] flex flex-col align-center justify-center'>Github</button>
                     </div>
 
                 </div>

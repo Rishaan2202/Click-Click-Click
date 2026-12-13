@@ -30,6 +30,7 @@ export async function createGuestSession(name: string) {
     data: {
       money: 0,
       upgrades: [],
+      milestones: []
     },
   });
 

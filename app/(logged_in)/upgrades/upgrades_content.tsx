@@ -67,7 +67,7 @@ const UpgradeContent = () => {
 
             <button onClick={() => router.push('/home')} className='transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] hover:scale-[1.1] w-fit text-[var(--eggshell)] fixed right-2 top-2 hover:cursor-pointer font-bold py-2 px-4 rounded m-2'>Back to Home</button>
 
-            <div className='flex flex-wrap mt-[30vh] gap-4 m-2 items-center justify-center'>
+            <div className='flex flex-wrap h-[70vh] gap-4 m-2 items-center justify-center'>
 
                 <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[35vw] h-[45vh] rounded-lg p-4 m-2'>
                     <h2 className='text-4xl m-2'>Auto-Clicker</h2>

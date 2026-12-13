@@ -29,7 +29,7 @@ export default function Guest() {
 
         timer;
 
-        return () => {clearTimeout(fade_timer); clearTimeout(timer);}
+        return () => { clearTimeout(fade_timer); clearTimeout(timer); }
 
     }, [error])
 
@@ -62,12 +62,12 @@ export default function Guest() {
             <div className='bg-[var(--burnt-peach)] overflow-y-hidden'>
                 <div className='animate-slide-up'>
                     <div className='flex flex-col fixed top-0 right-0 items-end justify-end'>
-                    {error.map((e, index) => (
+                        {error.map((e, index) => (
                             <div key={e.id} className={`${e.start_fade ? "opacity-100" : "opacity-0"} transition-opacity duration-300 m-2 border border-3 border-dashed border-[var(--eggshell)] hover:scale-[1.1] w-fit min-w-[20vw] min-h-[15vh] h-fit text-white font-bold py-2 px-4 rounded`}>
                                 <h1 className='flex justify-center'>Error</h1>
                                 <h2>{e.state ? e.message : ""}</h2>
                             </div>
-                    ))}
+                        ))}
                     </div>
                     <div>
                         <Image src={mascot} alt="Hackalympics Mascot" width={90} height={90} className="absolute top-1/4 left-[69vw] m-4" />
@@ -87,6 +87,7 @@ export default function Guest() {
                                     <button disabled={is_logging_in} onClick={handleLogin} className="transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] hover:scale-[1.1] hover:cursor-pointer w-[10vw] text-white font-bold py-2 px-4 rounded" >
                                         Next
                                     </button>
+                                    
                                 </div>
                             </div>
                         </div>
