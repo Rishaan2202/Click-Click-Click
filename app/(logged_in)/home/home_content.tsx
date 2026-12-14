@@ -176,6 +176,12 @@ const Home_Content = () => {
 
             <div className='fixed inset-0 w-screen h-screen overflow-y-hidden'>
                 <button onClick={(e) => {
+
+                    if (e.isTrusted === false) {
+                        console.log("Fake click detected");
+                        return;
+                    }
+
                     setScore(score + multiplier);
                     e.preventDefault();
                     setIs_clicked(true);
