@@ -55,22 +55,24 @@ const Home_Content = () => {
     }, [auto_clicker_level])
 
     useEffect(() => {
-        if (clicks_reached === 1) {
-            setMilestone("First Click", "You made your first ever click!");
-        } else if (clicks_reached === 100) {
-            setMilestone("100 Clicks", "You have clicked 100 times!");
-        } else if (clicks_reached === 500) {
-            setMilestone("500 Clicks", "500 Clicks, it's getting intense!");
-        } else if (clicks_reached === 1000) {
-            setMilestone("1000 Clicks", "You're on fire with 1000 clicks!");
-        } else if (clicks_reached === 5000) {
-            setMilestone("5000 Clicks", "Legendary 5k clicks!");
-        } else if (clicks_reached === 10000) {
-            setMilestone("10000 Clicks", "10000 Clicks! You're unstoppable!");
-        } else if (clicks_reached === 100000) {
+
+        if (score >= 100000) {
             setMilestone("100000 Clicks", "100000 Clicks!?! UNBELIEVABLE!");
+        } else if (score >= 10000) {
+            setMilestone("10000 Clicks", "10000 Clicks! You're unstoppable!");
+        } else if (score >= 5000) {
+            setMilestone("5000 Clicks", "Legendary 5k clicks!");
+        } else if (score >= 1000) {
+            setMilestone("1000 Clicks", "You're on fire with 1000 clicks!");
+        } else if (score >= 500) {
+            setMilestone("500 Clicks", "500 Clicks, it's getting intense!");
+        } else if (score >= 100) {
+            setMilestone("100 Clicks", "You have clicked 100 times!");
+        } else if (score >= 1) {
+            setMilestone("First Click", "You made your first ever click!");
         }
-    }, [clicks_reached])
+ 
+    }, [score])
     
 
     useEffect(() => {
@@ -149,7 +151,7 @@ const Home_Content = () => {
 
                     <div className='gap-3 -mt-15 flex flex-col items-center justify-center'>
                         <button onClick={() => handleRouter('/me')} className='text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[9vh] flex flex-col align-center justify-center'>Details</button>
-                        <button onClick={() => handleRouter('/shop')} className='text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[9vh] flex flex-col align-center justify-center'>Github</button>
+                        <button onClick={() => router.push('https://github.com/rishaan2202/click-click-click')} className='text-center text-[var(--eggshell)] hover:cursor-pointer hover:scale-[1.1] transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] rounded-xl w-[10vw] max-sm:w-[35vw] relative left-[1vw] h-[9vh] flex flex-col align-center justify-center'>Github</button>
                     </div>
 
                 </div>
