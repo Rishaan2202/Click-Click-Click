@@ -18,7 +18,7 @@ const Feedback = () => {
   const [feedback, setFeedback] = useState("")
   const [feedbacks, setFeedbacks] = useState([] as feedback[])
 
-  const feedbackInputRef = useRef<HTMLInputElement>(null)
+  const [show_empty_feedback_dialog, setShow_empty_feedback_dialog] = useState(false)
 
   const fetchAllFeedbacks = async () => {
 
@@ -38,14 +38,22 @@ const Feedback = () => {
 
   const handleSubmit = async () => {
 
+    if (!feedback || feedback.trim() === '') {
+      setShow_empty_feedback_dialog(true);
+
+      setTimeout(() => {
+        setShow_empty_feedback_dialog(false);
+      }, 2000);
+
+      return;
+    }
+
+    setShow_empty_feedback_dialog(false);
+
     try {
 
       await submitFeedback(feedback);
       setFeedback("");
-
-      if (feedbackInputRef.current) {
-        feedbackInputRef.current.value = "";
-      }
 
       fetchAllFeedbacks();
 
@@ -61,12 +69,16 @@ const Feedback = () => {
     <>
       <div className='animate-slide-down'>
 
+        {show_empty_feedback_dialog && (
+          <dialog open className='fixed top-0 text-[var(--eggshell)] left-1/2 p-4 -translate-x-1/2 w-fit rounded-xl h-[10vh] mt-2 bg-[var(--twilight-indigo)] opacity-90 flex flex-col items-center justify-center'>feedback can not be empty</dialog>
+        )}
+
         <Link href={`/home`} className='absolute right-0 top-0 transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] hover:scale-[1.1] hover:cursor-pointer text-white font-bold py-2 px-4 rounded m-4'>
           Back to home
         </Link>
 
         <h1 className='m-2 text-5xl'>Feedback</h1>
-        <input ref={feedbackInputRef} type='text' onChange={(e) => setFeedback(e.target.value)} placeholder='Enter your feedback here...' className='m-2 ml-4 p-2 rounded-xl bg-[var(--muted-teal)] w-[85vw] max-sm:w-[80vw]' />
+        <input value={feedback} type='text' onChange={(e) => setFeedback(e.target.value)} placeholder='Enter your feedback here...' className='m-2 ml-4 p-2 rounded-xl bg-[var(--muted-teal)] w-[85vw] max-sm:w-[80vw]' />
         <button onClick={handleSubmit} className='w-[10vw] m-2 p-2 rounded-xl bg-[var(--muted-teal)] hover:scale-[1.1] hover:cursor-pointer transition-transform duration-300 ease-in-out'>Submit</button>
 
         <div>

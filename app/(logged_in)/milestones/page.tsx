@@ -1,5 +1,6 @@
 import { getMilestones } from "./get_milestones"
 import { Suspense } from "react";
+import Link from "next/link";
 
 const MilestonesContent = async () => {
 
@@ -9,6 +10,9 @@ const MilestonesContent = async () => {
 
     return (
         <div>
+
+            <Link href="/home" className='transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] hover:scale-[1.1] w-fit text-[var(--eggshell)] fixed right-2 top-2 hover:cursor-pointer font-bold py-2 px-4 rounded m-2'>Back to Home</Link>
+
             <div className='grid grid-cols-3 gap-4 m-4 p-4'>
                 {milestones.map((milestone, index) => (
                     <div key={index} className="flex flex-col gap-2 w-[30vw] justify-between m-2 p-2 bg-[var(--muted-teal)] rounded-xl">
@@ -21,6 +25,7 @@ const MilestonesContent = async () => {
                     </div>
                 ))}
             </div>
+
         </div>
     )
 }
