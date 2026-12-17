@@ -3,15 +3,15 @@
 import { getDatabase } from "@/lib/mongodb";
 import { getUserInfo } from "@/actions/get_user_info";
 
-export const getMilestones = async (milestoneName: string) => {
+export const getMilestones = async () => {
     
-    const db = await getDatabase();
-
     const user = await getUserInfo();
-
+    
     if (!user) {
         throw new Error("User not found");
     }
+
+    const db = await getDatabase();
 
     const user_data = await db.collection('user_data').find(
         { "user_info.identity.id": user.user_info.identity.id }
