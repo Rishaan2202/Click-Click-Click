@@ -19,6 +19,7 @@ const Feedback = () => {
   const [feedbacks, setFeedbacks] = useState([] as feedback[])
 
   const [show_empty_feedback_dialog, setShow_empty_feedback_dialog] = useState(false)
+  const [is_clicked, setIs_clicked] = useState(false)
 
   const fetchAllFeedbacks = async () => {
 
@@ -37,6 +38,12 @@ const Feedback = () => {
 
 
   const handleSubmit = async () => {
+
+    setIs_clicked(true);
+
+    setTimeout(() => {
+      setIs_clicked(false);
+    }, 1000);
 
     if (!feedback || feedback.trim() === '') {
       setShow_empty_feedback_dialog(true);
@@ -79,7 +86,7 @@ const Feedback = () => {
 
         <h1 className='m-2 text-5xl'>Feedback</h1>
         <input value={feedback} type='text' onChange={(e) => setFeedback(e.target.value)} placeholder='Enter your feedback here...' className='m-2 ml-4 p-2 rounded-xl bg-[var(--muted-teal)] w-[85vw] max-sm:w-[80vw]' />
-        <button onClick={handleSubmit} className='w-[10vw] m-2 p-2 rounded-xl bg-[var(--muted-teal)] hover:scale-[1.1] hover:cursor-pointer transition-transform duration-300 ease-in-out'>Submit</button>
+        <button disabled={is_clicked} onClick={handleSubmit} className='w-[10vw] m-2 p-2 rounded-xl bg-[var(--muted-teal)] hover:scale-[1.1] hover:cursor-pointer transition-transform duration-300 ease-in-out'>Submit</button>
 
         <div>
           {feedbacks.map((feedback, index) => {
