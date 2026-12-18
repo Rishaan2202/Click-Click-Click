@@ -48,11 +48,11 @@ const handleBuyUpgrade = async (upgradeName: string, upgradeLevel: number, upgra
     const upgrades = (await getUserInfo())?.data.upgrades || [];
 
     if (upgrades.some((upgrade: { name: string; level: number }) => upgrade.name === upgradeName)) {
-        db.collection('user_data').updateOne(
+        await db.collection('user_data').updateOne(
             { "user_info.identity.id": (await getUserInfo())?.user_info.identity.id, "data.upgrades": { $elemMatch: { name: upgradeName } } },
             { $inc: {'data.upgrades.$.level': 1} }
         );
-        console.log(`Upgrade ${upgradeName} level ${upgradeLevel} already purchased`);
+        console.log(`Upgrade ${upgradeName} level ${upgradeLevel} purchased`);
         return;
     }
 

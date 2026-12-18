@@ -1,4 +1,12 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Click Click Click
+
+How over-engineered can a clicker game be? Many people chose to make a clicker game when they start coding, and guess what, I was one of them too! My first ever clicker game was [this](https://game.rishaan.dev)! I know that's not much great and that's why I'm here with the beest, yes the beest of all the clicker games, [Click Click Click](https://rishaan.club)! The name has been inspired from.... the word click of course as it's a clicker game... There's a lot of features in this game which I'd like to show you around, so let's hop in without wasting any further time.
+
+## Stack
+
+This website has been made using [NEXT.js](https://next.org), which is a really great Typescript framework! There are some obvious reasons why I chose this as my web stack, the first one is that it's easy. The second thing is that... it's the only thing I know (Cmon, at least it ain't Vanilla JS and HTML). This website has been coded fully in Typescript. Fun fact, this is my first ever proper typescript project! Ok, I think that was enough of yapping, let's hop in to the file structure next.
+
+## File Structure
 
 ## Getting Started
 

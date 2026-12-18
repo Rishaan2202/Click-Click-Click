@@ -23,10 +23,13 @@ const Home_Content = () => {
 
     const [is_clicked, setIs_clicked] = useState(false)
 
+    const [critical_hit, setCritical_hit] = useState(false)
+
     const [multiplier, setMultiplier] = useState(1)
 
     const auto_clicker_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Auto-Clicker")?.level || 0;
     const multiplier_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Multiplier")?.level || 0;
+    const critical_hit_level = upgrades.find((upgrade: { name: string; level: number }) => upgrade.name === "Critical Hit")?.level || 0;
 
     const [click_animation_props, setClick_animation_props] = useState<ClickAnimationProps | null>(null)
 
@@ -66,7 +69,7 @@ const Home_Content = () => {
             setMilestone("1000 Clicks", "You're on fire with 1000 clicks!");
         } else if (score >= 500) {
             setMilestone("500 Clicks", "500 Clicks, it's getting intense!");
-        } else if (score >= 100) {
+        } else if (score >= 100) {                                                                                          
             setMilestone("100 Clicks", "You have clicked 100 times!");
         } else if (score >= 1) {
             setMilestone("First Click", "You made your first ever click!");
@@ -122,7 +125,7 @@ const Home_Content = () => {
             <div>
                 <button className='hover:scale-[1.1] transition-transform duration-200 ease-in-out hover:cursor-pointer z-2 w-[7vw] absolute bottom-0 right-0 p-2 m-4 bg-[var(--muted-teal)] rounded-xl' onClick={() => syncMoney(score)}>Save</button>
             </div>
-            <Image src={mascot} className='absolute right-2 top-2 z-3' alt='Rusty' width={80} height={120} />
+            <Image src={mascot} loading='eager' className='absolute right-2 top-2 z-3' alt='Rusty' width={80} height={120} />
             <div className="flex flex-col gap-1 max-sm:text-xs">
 
                 <div onClick={handleAppear_1} className={`animate-sidebar-slide w-[20vw] z-2 max-sm:w-[30vw] hover:translate-x-[11vw] transition-transform duration-300 ease-in-out ${menuOpen_1 ? `max-sm:translate-x-[50vw]` : ``}`}>
@@ -184,7 +187,15 @@ const Home_Content = () => {
                         return;
                     }
 
-                    setScore(score + multiplier);
+                    if (Math.random() < (critical_hit_level * 0.05)) {
+                        setScore(prevScore => prevScore + ( multiplier * 2));
+                        setCritical_hit(true);
+                        console.log("Critical Hit! You dealt double damage!");
+                    } else {
+                        setScore(prevScore => prevScore + multiplier);
+                        setCritical_hit(false);
+                    }
+
                     e.preventDefault();
                     setIs_clicked(true);
 
@@ -217,7 +228,7 @@ const Home_Content = () => {
                 </button>
             </div>
 
-            <ClickAnimation x={click_animation_props?.x || 0} y={click_animation_props?.y || 0} multiplier_level={multiplier_level} />
+            <ClickAnimation x={click_animation_props?.x || 0} y={click_animation_props?.y || 0} multiplier_level={multiplier_level} is_critical_hit={critical_hit} />
         </div>
     )
 }

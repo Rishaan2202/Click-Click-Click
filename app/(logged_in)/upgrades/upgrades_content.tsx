@@ -34,6 +34,8 @@ const UpgradeContent = () => {
     const [auto_clicker_time, setAuto_clicker_time] = useState(0)
     const [multiplier_level, setMultipler_level] = useState(1)
     const [multiplier_price, setMultipler_price] = useState(100)
+    const [critical_hit_level, setCritical_hit_level] = useState(1)
+    const [critical_hit_price, setCritical_hit_price] = useState(10)
     
     const [pending, setPending] = useState(false)
     
@@ -69,7 +71,7 @@ const UpgradeContent = () => {
 
             <div className='flex flex-wrap h-[70vh] gap-4 m-2 items-center justify-center'>
 
-                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[35vw] h-[45vh] rounded-lg p-4 m-2'>
+                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[30vw] h-[40vh] rounded-lg p-4 m-2'>
                     <h2 className='text-4xl m-2'>Auto-Clicker</h2>
                     <p className='text-[var(--eggshell)] m-2 text-xl'>1 Click per {auto_clicker_time} {auto_clicker_time === 1 ? 'second' : 'seconds'}</p>
                     <div className='flex gap-2 items-center justify-center'>
@@ -78,7 +80,7 @@ const UpgradeContent = () => {
                     </div>
                 </div>
 
-                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[35vw] h-[45vh] rounded-lg p-4 m-2'>
+                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[30vw] h-[40vh] rounded-lg p-4 m-2'>
                     <h2 className='text-4xl m-2'>Multiplier</h2>
                     <p className='text-[var(--eggshell)] m-2 text-xl'>+${multiplier_level + 1} per Click</p>
                     <div className='flex gap-2 items-center justify-center'>
@@ -87,6 +89,14 @@ const UpgradeContent = () => {
                     </div>
                 </div>
 
+                <div className='flex flex-col items-center justify-center bg-[var(--burnt-peach)] w-[30vw] h-[40vh] rounded-lg p-4 m-2'>
+                    <h2 className='text-4xl m-2'>Critical Hit</h2>
+                    <p className='text-[var(--eggshell)] m-2 text-xl'>Chance to deal double damage</p>
+                    <div className='flex gap-2 items-center justify-center'>
+                        <h1 className='bg-[var(--eggshell)] p-2 rounded-xl text-xl'>${critical_hit_price}</h1>
+                        <button className='text-xl transition-transform duration-200 ease-in-out hover:scale-[1.1] hover:cursor-pointer bg-[var(--twilight-indigo)] hover:scale-[1.1] w-[10vw] text-[var(--eggshell)] font-bold py-2 px-4 rounded m-2' disabled={pending} onClick={() => handlePurchase("Critical Hit", critical_hit_level, 1000)}>Buy</button>
+                    </div>
+                </div>
             </div>
         </div>
     )
