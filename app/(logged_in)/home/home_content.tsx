@@ -188,7 +188,7 @@ const Home_Content = () => {
                     }
 
                     if (Math.random() < (critical_hit_level * 0.05)) {
-                        setScore(prevScore => prevScore + ( multiplier * 2));
+                        setScore(prevScore => prevScore + ( multiplier * critical_hit_level));
                         setCritical_hit(true);
                         console.log("Critical Hit! You dealt double damage!");
                     } else {
