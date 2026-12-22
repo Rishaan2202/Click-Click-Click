@@ -1,4 +1,5 @@
 import { Db, MongoClient } from "mongodb";
+import { redirect } from "next/navigation";
 
 const uri: string | undefined = process.env.MONGODB_URI
 
@@ -46,6 +47,7 @@ export async function getDatabase(): Promise<Db> {
         return client.db("click-click-click");
     }
     catch (error) {
-        throw new Error(`Error connecting to the Database: ${error}`);
+        console.error(`Error connecting to the Database: ${error}`);
+        redirect('/error');
     }
 }

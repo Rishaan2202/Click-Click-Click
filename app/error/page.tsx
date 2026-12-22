@@ -1,7 +1,7 @@
 const Error = () => {
   return (
-    <div>
-      <h1>Some Unknown Error Occured!</h1>
+    <div className="flex w-screen justify-center h-screen items-center">
+      <h1 className="text-5xl">Some Unknown Error Occured!</h1>
     </div>
   )
 }

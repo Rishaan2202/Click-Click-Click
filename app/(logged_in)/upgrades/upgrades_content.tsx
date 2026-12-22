@@ -4,6 +4,8 @@ import { useState, useEffect } from "react"
 import { SyncUpgrades } from "./sync_upgrades"
 import handleBuyUpgrade from "./handle_purchase"
 import { useRouter } from "next/navigation"
+import mascot from '@/assets/mascot.png'
+import Image from "next/image"
 
 const UpgradeContent = () => {
 
@@ -65,9 +67,32 @@ const UpgradeContent = () => {
     }
 
     return (
-        <div>
+        <div className="overflow-y-hidden">
+
+            <div>
+                <h1 className="absolute text-[var(--muted-teal)] top-50 right-10 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-60 left-10 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-20 right-20 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-5 left-150 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-10 left-90 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-70 left-120 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-90 right-50 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-75 right-120 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-20 left-30 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-30 right-100 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-90 left-40 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-55 left-80 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-130 right-80 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-120 left-20 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-120 right-20 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-40 right-150 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-120 left-150 text-9xl">^</h1>
+                <h1 className="absolute text-[var(--muted-teal)] top-110 left-80 text-9xl">^</h1>
+            </div>
 
             <button onClick={() => router.push('/home')} className='transition-transform duration-200 ease-in-out bg-[var(--twilight-indigo)] hover:scale-[1.1] w-fit text-[var(--eggshell)] fixed right-2 top-2 hover:cursor-pointer font-bold py-2 px-4 rounded m-2'>Back to Home</button>
+
+            <Image src={mascot} loading='eager' className='absolute right-1/6 top-1/20 z-3' alt='Rusty' width={100} height={150} />
 
             <div className='flex flex-wrap h-[70vh] gap-4 m-2 items-center justify-center'>
 
@@ -97,7 +122,9 @@ const UpgradeContent = () => {
                         <button className='text-xl transition-transform duration-200 ease-in-out hover:scale-[1.1] hover:cursor-pointer bg-[var(--twilight-indigo)] hover:scale-[1.1] w-[10vw] text-[var(--eggshell)] font-bold py-2 px-4 rounded m-2' disabled={pending} onClick={() => handlePurchase("Critical Hit", critical_hit_level, 1000)}>Buy</button>
                     </div>
                 </div>
+
             </div>
+
         </div>
     )
 }
