@@ -8,6 +8,85 @@ This website has been made using [NEXT.js](https://next.org), which is a really 
 
 ## File Structure
 
+Click Click Click
+│
+├── app
+│    │
+│    ├── (logged_in)
+│    │      │
+│    │      ├── home
+│    │      │       ├── fetch_feedbacks.ts
+│    │      │       ├── page.tsx
+│    │      │       └── submit.ts
+│    │      │  
+│    │      ├── upgrades
+│    │      │       │
+│    │      │       ├── broke
+│    │      │       │    │
+│    │      │       │    └──page.ts
+│    │      │       │
+│    │      │       ├── get_balance.tsx
+│    │      │       ├── page.tsx
+│    │      │       ├── sync_upgrades.ts
+│    │      │       ├── upgrades_content.tsx
+│    │      │       └── handle_purchase.ts
+│    │      │  
+│    │      ├── leaderboard
+│    │      │       ├── leaderboard_content.tsx
+│    │      │       ├── page.tsx
+│    │      │       └── leaderboard_data.ts
+│    │      │  
+│    │      ├── feedback
+│    │      │       ├── fetch_feedbacks.ts
+│    │      │       ├── page.tsx
+│    │      │       └── submit.ts
+│    │      │       
+│    │      ├── me
+│    │      │    ├── input_image.ts
+│    │      │    ├── page.tsx
+│    │      │    └── me_data.ts
+│    │      │
+│    │      ├── milestones
+│    │      │    ├── get_milestones.ts
+│    │      │    └── page.tsx
+│    │      │
+│    │      └── stats
+│    │          ├── loading.tsx
+│    │          └── page.tsx 
+│    ├── auth
+│    ├── components
+│    ├── error
+│    ├── guest
+│    ├── settings
+│    ├── slack
+│    ├── spotify
+│    ├── test
+│    ├── error.tsx
+│    ├── global-error.tsx
+│    ├── globals.css
+│    ├── layout.tsx
+│    ├── not-found.tsx
+│    └── page.tsx
+│
+├── actions
+│    ├── cdn_upload.ts
+│    ├── change_pfp.ts
+│    ├── get_cookie_info.ts
+│    ├── get_db_data.ts
+│    ├── get_user_info.ts
+│    ├── set_milestone.ts
+│    └── sync_money.ts
+│
+├── lib
+│    └──mongodb.ts
+│
+├── proxy.ts
+│
+└── .env
+
+
+├── └── │
+
 ## Getting Started
 
 Firstly, install npm or bun or any other package manager of your choice.
