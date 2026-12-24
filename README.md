@@ -8,6 +8,7 @@ This website has been made using [NEXT.js](https://next.org), which is a really 
 
 ## File Structure
 
+```text
 Click Click Click
 │
 ├── app
@@ -83,9 +84,7 @@ Click Click Click
 ├── proxy.ts
 │
 └── .env
-
-
-├── └── │
+```
 
 ## Getting Started
 
