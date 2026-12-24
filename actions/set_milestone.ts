@@ -13,6 +13,11 @@ export const setMilestone = async (milestoneName: string, description: string) =
         throw new Error("User not found");
     }
 
+    if (await db.collection('user_data').findOne({ "user_info.identity.id": user.user_info.identity.id, "data.milestones.name": milestoneName })) {
+        console.log("Milestone already exists");
+        return;
+    }
+
     await db.collection('user_data').updateOne(
         { "user_info.identity.id": user.user_info.identity.id },
         { $addToSet: { "data.milestones": { name: milestoneName, description: description } } }
