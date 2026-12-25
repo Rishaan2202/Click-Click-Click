@@ -42,6 +42,17 @@ const Home_Content = () => {
 
     useEffect(() => {
 
+        const bg_sound = new Audio('/sounds/background.mp3');
+        bg_sound.volume = 0.5;
+        bg_sound.loop = true;
+        bg_sound.autoplay = true;
+        bg_sound.play();
+
+    }, [])
+
+
+    useEffect(() => {
+
         if (auto_clicker_level <= 0) {
             return;
         }
@@ -69,14 +80,14 @@ const Home_Content = () => {
             setMilestone("1000 Clicks", "You're on fire with 1000 clicks!");
         } else if (score >= 500) {
             setMilestone("500 Clicks", "500 Clicks, it's getting intense!");
-        } else if (score >= 100) {                                                                                          
+        } else if (score >= 100) {
             setMilestone("100 Clicks", "You have clicked 100 times!");
         } else if (score >= 1) {
             setMilestone("First Click", "You made your first ever click!");
         }
- 
+
     }, [score])
-    
+
 
     useEffect(() => {
 
@@ -182,13 +193,17 @@ const Home_Content = () => {
             <div className='fixed inset-0 w-screen h-screen overflow-y-hidden'>
                 <button onClick={(e) => {
 
+                    const click_sound = new Audio('/sounds/click.mp3')
+                    click_sound.volume = 0.5;
+                    click_sound.play().catch(() => { })
+
                     if (e.isTrusted === false) {
                         console.log("Fake click detected");
                         return;
                     }
 
                     if (Math.random() < (critical_hit_level * 0.05)) {
-                        setScore(prevScore => prevScore + ( multiplier * critical_hit_level));
+                        setScore(prevScore => prevScore + (multiplier * critical_hit_level));
                         setCritical_hit(true);
                         console.log("Critical Hit! You dealt double damage!");
                     } else {

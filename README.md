@@ -8,6 +8,7 @@ This website has been made using [NEXT.js](https://next.org), which is a really 
 
 ## File Structure
 
+```text
 Click Click Click
 │
 ├── app
@@ -15,14 +16,13 @@ Click Click Click
 │    ├── (logged_in)
 │    │      │
 │    │      ├── home
-│    │      │       ├── fetch_feedbacks.ts
-│    │      │       ├── page.tsx
-│    │      │       └── submit.ts
+│    │      │    ├── fetch_feedbacks.ts
+│    │      │    ├── page.tsx
+│    │      │    └── submit.ts
 │    │      │  
 │    │      ├── upgrades
 │    │      │       │
 │    │      │       ├── broke
-│    │      │       │    │
 │    │      │       │    └──page.ts
 │    │      │       │
 │    │      │       ├── get_balance.tsx
@@ -32,19 +32,22 @@ Click Click Click
 │    │      │       └── handle_purchase.ts
 │    │      │  
 │    │      ├── leaderboard
+│    │      │       │
 │    │      │       ├── leaderboard_content.tsx
 │    │      │       ├── page.tsx
 │    │      │       └── leaderboard_data.ts
 │    │      │  
 │    │      ├── feedback
+│    │      │       │
 │    │      │       ├── fetch_feedbacks.ts
 │    │      │       ├── page.tsx
 │    │      │       └── submit.ts
 │    │      │       
 │    │      ├── me
-│    │      │    ├── input_image.ts
-│    │      │    ├── page.tsx
-│    │      │    └── me_data.ts
+│    │      │   │
+│    │      │   ├── input_image.ts
+│    │      │   ├── page.tsx
+│    │      │   └── me_data.ts
 │    │      │
 │    │      ├── milestones
 │    │      │    ├── get_milestones.ts
@@ -54,13 +57,33 @@ Click Click Click
 │    │          ├── loading.tsx
 │    │          └── page.tsx 
 │    ├── auth
+│    │    └── callback 
+│    │          └── route.ts 
+│    │
 │    ├── components
+│    │    ├── bar_graph.tsx 
+│    │    ├── line_graph.tsx 
+│    │    └── pie_chart.tsx 
+│    │
 │    ├── error
+│    │    └── page.tsx 
+│    │
 │    ├── guest
+│    │    ├── create_guest_session.ts 
+│    │    └── page.tsx 
+│    │
 │    ├── settings
+│    │    └── page.tsx 
+│    │
 │    ├── slack
+│    │    └── send_dm.ts 
+│    │
 │    ├── spotify
+│    │    └── route.tsx 
+│    │
 │    ├── test
+│    │    └── route.tsx 
+│    │
 │    ├── error.tsx
 │    ├── global-error.tsx
 │    ├── globals.css
@@ -83,9 +106,7 @@ Click Click Click
 ├── proxy.ts
 │
 └── .env
-
-
-├── └── │
+``` 
 
 ## Getting Started
 
